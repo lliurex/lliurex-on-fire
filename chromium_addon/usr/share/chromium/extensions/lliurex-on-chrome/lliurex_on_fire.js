@@ -67,7 +67,7 @@ function not_resolved(record)
 	console.log("Not resolved");
 	console.log(record.error);
 	err=record.error;
-	if (err=="net::ERR_CONNECTION_REFUSED")
+	if ((err=="net::ERR_CONNECTION_REFUSED") || (err="net::ERR_ADDRESS_UNREACHABLE"))
 	{
 		updating=chrome.tabs.update(id,{
 			active:true,
