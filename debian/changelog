@@ -1,3 +1,10 @@
+lliurex-on-fire (0.9.8.1) jammy; urgency=medium
+
+  * Improve bookmark folder management
+  * Fix lliurex guard integration
+
+ -- Juanma1980 <juanma1980@gmail.com>  Fri, 27 Nov 2026 15:09:06 +0100
+
 lliurex-on-fire (0.9.7.4-0lliurex23) jammy; urgency=medium
 
   * Update bookmarks
