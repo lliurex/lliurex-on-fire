@@ -254,14 +254,23 @@ function removeBookmarkFolder(folderId) {
 }
 //function removeBookmarkFolder
 
-function removeFolderByName(name) {
-	findBookmarkFolderByName(name, function(folderId) {
-		if (folderId) {
-			removeBookmarkFolder(folderId);
-		} else {
-			console.log('Folder not found');
-		}
-	});
+
+function removeFolderByName(folderName) {
+    chrome.bookmarks.getTree(function(bookmarkTree) {
+        //Recursive function to search through all folders
+        function searchAndRemoveFolders(nodes) {
+            nodes.forEach(function(node) {
+                if (node.title === folderName && node.children) {
+                    console.log(`Removing folder: ${folderName} (ID: ${node.id})`);
+                    chrome.bookmarks.removeTree(node.id);
+                }
+                if (node.children) {
+                    searchAndRemoveFolders(node.children);
+                }
+            });
+        }
+        searchAndRemoveFolders(bookmarkTree);
+    });
 }
 //function removeFolderByName
 
