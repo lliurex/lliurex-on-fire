@@ -51,7 +51,7 @@ function resolved(record)
 	let ip=record.addresses[0];
 	console.log(record);
 	record=null;
-	if (ip=="169.254.254.254")
+	if (ip=="127.0.0.5")
 	{
 		updating=chrome.tabs.update(id,{
 			active:true,
@@ -67,7 +67,7 @@ function not_resolved(record)
 	console.log("Not resolved");
 	console.log(record.error);
 	err=record.error;
-	if (err=="net::ERR_CONNECTION_REFUSED")
+	if ((err=="net::ERR_CONNECTION_REFUSED") || (err="net::ERR_ADDRESS_UNREACHABLE"))
 	{
 		updating=chrome.tabs.update(id,{
 			active:true,
