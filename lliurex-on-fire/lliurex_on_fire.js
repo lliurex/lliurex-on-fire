@@ -51,7 +51,7 @@ function resolved(record)
 	let ip=record.addresses[0];
 	console.log(record);
 	record=null;
-	if (ip=="169.254.254.254")
+	if (ip=="127.0.0.5")
 	{
 		updating=chrome.tabs.update(id,{
 			active:true,
